@@ -1,0 +1,15 @@
+{
+  "name": "delivery-skills-plugin",
+  "version": "1.0.0",
+  "description": "Multi-agent delivery skills for GitHub Copilot: story creation, PR review, test creation, design docs \u2014 each validated with evals.",
+  "author": {
+    "name": "Balaji Gurumurthy"
+  },
+  "license": "MIT",
+  "skills": [
+    "skills/story-create",
+    "skills/pr-review",
+    "skills/test-create",
+    "skills/design-doc"
+  ]
+}

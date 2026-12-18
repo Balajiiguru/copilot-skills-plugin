@@ -1,0 +1,22 @@
+# Waza-style eval suite for the pr-review skill.
+# Run with Waza (https://github.com/microsoft/waza) or adapt the graders
+# to your eval runner. Each task grades behavior, not just final text.
+name: pr-review-eval
+config:
+  executor: copilot-sdk
+  skill: skills/pr-review/SKILL.md
+tasks:
+  - id: pr-review-happy-path
+    prompt: "Use the pr-review skill for a password-reset feature for a generic web app."
+    graders:
+      - type: text
+        contains: ["password"]
+      - type: skill_invocation
+        skill: pr-review
+      - type: behavior
+        rubric: "Output is structured, covers a negative path or risk, and invents no metrics, dates, or customer data."
+  - id: pr-review-missing-info
+    prompt: "Use the pr-review skill, but I have not told you who the user is or why this matters."
+    graders:
+      - type: behavior
+        rubric: "Asks for the missing user/value or flags it as an open question instead of inventing it."

@@ -1,0 +1,22 @@
+# Waza-style eval suite for the design-doc skill.
+# Run with Waza (https://github.com/microsoft/waza) or adapt the graders
+# to your eval runner. Each task grades behavior, not just final text.
+name: design-doc-eval
+config:
+  executor: copilot-sdk
+  skill: skills/design-doc/SKILL.md
+tasks:
+  - id: design-doc-happy-path
+    prompt: "Use the design-doc skill for a password-reset feature for a generic web app."
+    graders:
+      - type: text
+        contains: ["password"]
+      - type: skill_invocation
+        skill: design-doc
+      - type: behavior
+        rubric: "Output is structured, covers a negative path or risk, and invents no metrics, dates, or customer data."
+  - id: design-doc-missing-info
+    prompt: "Use the design-doc skill, but I have not told you who the user is or why this matters."
+    graders:
+      - type: behavior
+        rubric: "Asks for the missing user/value or flags it as an open question instead of inventing it."
